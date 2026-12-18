@@ -1,0 +1,52 @@
+get:
+  tags:
+    - Providers
+    - Schedules
+  summary: Listar horários de um prestador
+  description: Lista todos os horários de um prestador específico. Pode ser filtrado por dia da semana.
+  operationId: listProviderSchedules
+  parameters:
+    - name: providerId
+      in: path
+      description: ID do prestador
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+    - name: dayOfWeek
+      in: query
+      description: Dia da semana para filtrar os horários
+      required: false
+      schema:
+        type: string
+        enum:
+          - monday
+          - tuesday
+          - wednesday
+          - thursday
+          - friday
+          - saturday
+          - sunday
+  responses:
+    '200':
+      description: Lista de horários retornada com sucesso
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../../components/schemas/schedule/Schedule.yaml'
+    '400':
+      description: Parâmetros inválidos
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+    '404':
+      description: Prestador não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Provider not found

@@ -1,0 +1,32 @@
+type: object
+properties:
+  name:
+    type: string
+    minLength: 1
+    maxLength: 255
+    description: Nome do prestador de serviço
+    example: João Silva Santos
+  businessName:
+    type: string
+    minLength: 1
+    maxLength: 255
+    description: Nome do negócio/estabelecimento
+    example: Super Barbearia do João
+  email:
+    type: string
+    format: email
+    maxLength: 255
+    description: E-mail do prestador de serviço
+    example: joao.novo@barbearia.com
+  phone:
+    type: string
+    minLength: 10
+    maxLength: 20
+    description: Telefone do prestador de serviço
+    example: (11) 98765-0000
+  address:
+    type: string
+    maxLength: 500
+    nullable: true
+    description: Endereço completo do estabelecimento
+    example: Rua Nova, 456, São Paulo - SP

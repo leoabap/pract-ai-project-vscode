@@ -1,0 +1,40 @@
+get:
+  tags:
+    - Providers
+    - Services
+  summary: Listar serviços do prestador
+  description: Lista todos os serviços de um prestador específico
+  operationId: listServicesByProvider
+  parameters:
+    - name: providerId
+      in: path
+      description: ID do prestador de serviço
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+  responses:
+    '200':
+      description: Lista de serviços retornada com sucesso
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../../components/schemas/service/Service.yaml'
+    '400':
+      description: ID inválido
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Invalid provider ID
+    '404':
+      description: Prestador não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Provider not found

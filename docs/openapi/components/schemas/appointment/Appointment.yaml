@@ -1,0 +1,93 @@
+type: object
+required:
+  - id
+  - date
+  - time
+  - status
+  - clientName
+  - clientEmail
+  - providerId
+  - serviceId
+  - createdAt
+  - updatedAt
+properties:
+  id:
+    type: integer
+    description: ID do agendamento
+    example: 1
+  date:
+    type: string
+    format: date
+    description: Data do agendamento
+    example: "2025-12-01"
+  time:
+    type: string
+    description: Horário do agendamento no formato HH:mm
+    example: "10:00"
+  status:
+    type: string
+    enum:
+      - SCHEDULED
+      - COMPLETED
+      - CANCELED
+      - NO_SHOW
+    description: Status do agendamento
+    example: SCHEDULED
+  clientName:
+    type: string
+    description: Nome do cliente
+    example: "João Silva"
+  clientEmail:
+    type: string
+    format: email
+    description: Email do cliente
+    example: "joao.silva@example.com"
+  clientPhone:
+    type: string
+    nullable: true
+    description: Telefone do cliente (opcional)
+    example: "11987654321"
+  notes:
+    type: string
+    nullable: true
+    description: Observações sobre o agendamento
+    example: "Primeira consulta"
+  providerId:
+    type: integer
+    description: ID do prestador
+    example: 3
+  serviceId:
+    type: integer
+    description: ID do serviço
+    example: 5
+  service:
+    type: object
+    description: Informações do serviço (incluído opcionalmente)
+    properties:
+      id:
+        type: integer
+        example: 5
+      name:
+        type: string
+        example: "Corte de Cabelo"
+      description:
+        type: string
+        nullable: true
+        example: "Corte masculino tradicional"
+      durationMinutes:
+        type: integer
+        example: 30
+      price:
+        type: number
+        format: float
+        example: 50.00
+  createdAt:
+    type: string
+    format: date-time
+    description: Data de criação
+    example: "2025-11-25T00:30:00Z"
+  updatedAt:
+    type: string
+    format: date-time
+    description: Data da última atualização
+    example: "2025-11-25T00:30:00Z"

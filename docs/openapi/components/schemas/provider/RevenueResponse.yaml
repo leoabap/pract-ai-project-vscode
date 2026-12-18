@@ -1,0 +1,69 @@
+type: object
+description: Resposta contendo estatísticas de faturamento do prestador
+properties:
+  total:
+    type: number
+    format: float
+    description: Valor total do faturamento no período
+    example: 1750.00
+  byDay:
+    type: array
+    description: Faturamento agrupado por dia
+    items:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+          description: Data no formato YYYY-MM-DD
+          example: '2025-11-01'
+        revenue:
+          type: number
+          format: float
+          description: Faturamento do dia
+          example: 250.00
+      required:
+        - date
+        - revenue
+  byWeek:
+    type: array
+    description: Faturamento agrupado por semana (número da semana ISO)
+    items:
+      type: object
+      properties:
+        week:
+          type: integer
+          description: Número da semana no ano (ISO 8601)
+          minimum: 1
+          maximum: 53
+          example: 44
+        revenue:
+          type: number
+          format: float
+          description: Faturamento da semana
+          example: 600.00
+      required:
+        - week
+        - revenue
+  byMonth:
+    type: object
+    description: Faturamento total do mês
+    properties:
+      month:
+        type: string
+        pattern: '^\d{4}-\d{2}$'
+        description: Mês no formato YYYY-MM
+        example: '2025-11'
+      revenue:
+        type: number
+        format: float
+        description: Faturamento total do mês
+        example: 1750.00
+    required:
+      - month
+      - revenue
+required:
+  - total
+  - byDay
+  - byWeek
+  - byMonth

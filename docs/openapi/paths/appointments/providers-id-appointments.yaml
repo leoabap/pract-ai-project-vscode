@@ -1,0 +1,88 @@
+get:
+  tags:
+    - Appointments
+  summary: Listar agendamentos do prestador
+  description: Lista todos os agendamentos de um prestador com paginação. Pode ser filtrado por data e status
+  operationId: listAppointmentsByProvider
+  parameters:
+    - name: providerId
+      in: path
+      description: ID do prestador
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+    - name: page
+      in: query
+      description: Número da página
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    - name: limit
+      in: query
+      description: Quantidade de itens por página
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    - name: date
+      in: query
+      description: Data para filtrar os agendamentos (formato YYYY-MM-DD)
+      required: false
+      schema:
+        type: string
+        pattern: '^\d{4}-\d{2}-\d{2}$'
+        example: "2025-12-01"
+    - name: status
+      in: query
+      description: Status para filtrar os agendamentos
+      required: false
+      schema:
+        type: string
+        enum:
+          - SCHEDULED
+          - COMPLETED
+          - CANCELED
+          - NO_SHOW
+  responses:
+    '200':
+      description: Lista de agendamentos retornada com sucesso
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/appointment/AppointmentList.yaml'
+          example:
+            data:
+              - id: 1
+                date: "2025-12-01"
+                time: "10:00"
+                status: SCHEDULED
+                clientName: "João Silva"
+                clientEmail: "joao.silva@example.com"
+                clientPhone: "11987654321"
+                notes: "Primeira consulta"
+                providerId: 3
+                serviceId: 5
+                createdAt: "2025-11-25T00:30:00Z"
+                updatedAt: "2025-11-25T00:30:00Z"
+                service:
+                  id: 5
+                  name: "Corte de Cabelo"
+                  description: "Corte masculino tradicional"
+                  durationMinutes: 30
+                  price: 50.00
+            pagination:
+              page: 1
+              limit: 20
+              total: 1
+              totalPages: 1
+    '400':
+      description: Parâmetros inválidos
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'

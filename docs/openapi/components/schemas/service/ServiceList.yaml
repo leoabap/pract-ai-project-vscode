@@ -1,0 +1,37 @@
+type: object
+required:
+  - data
+  - pagination
+properties:
+  data:
+    type: array
+    items:
+      $ref: './Service.yaml'
+  pagination:
+    type: object
+    required:
+      - page
+      - limit
+      - total
+      - totalPages
+    properties:
+      page:
+        type: integer
+        format: int32
+        description: Página atual
+        example: 1
+      limit:
+        type: integer
+        format: int32
+        description: Quantidade de itens por página
+        example: 20
+      total:
+        type: integer
+        format: int32
+        description: Total de itens
+        example: 45
+      totalPages:
+        type: integer
+        format: int32
+        description: Total de páginas
+        example: 3

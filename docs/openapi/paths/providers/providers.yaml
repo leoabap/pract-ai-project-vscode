@@ -1,0 +1,71 @@
+get:
+  tags:
+    - Providers
+  summary: Listar prestadores de serviço
+  description: Lista todos os prestadores de serviço cadastrados com paginação
+  operationId: listProviders
+  parameters:
+    - name: page
+      in: query
+      description: Número da página
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    - name: limit
+      in: query
+      description: Quantidade de itens por página
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+  responses:
+    '200':
+      description: Lista de prestadores retornada com sucesso
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/provider/ProviderList.yaml'
+    '400':
+      description: Parâmetros de paginação inválidos
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+
+post:
+  tags:
+    - Providers
+  summary: Criar prestador de serviço
+  description: Cria um novo prestador de serviço no sistema
+  operationId: createProvider
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/provider/CreateProvider.yaml'
+  responses:
+    '201':
+      description: Prestador criado com sucesso
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/provider/Provider.yaml'
+    '400':
+      description: Dados inválidos
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+    '409':
+      description: E-mail ou slug já cadastrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Email is already in use

@@ -1,0 +1,95 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Provider {
+  id           Int      @id @default(autoincrement())
+  name         String
+  businessName String   @map("business_name")
+  slug         String   @unique
+  email        String   @unique
+  phone        String
+  address      String?
+  password     String
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  // Relacionamentos
+  services     Service[]
+  schedules    Schedule[]
+  appointments Appointment[]
+
+  @@map("providers")
+}
+
+model Service {
+  id              Int      @id @default(autoincrement())
+  name            String
+  description     String?
+  durationMinutes Int      @map("duration_minutes")
+  price           Decimal  @db.Decimal(10, 2)
+  isActive        Boolean  @default(true) @map("is_active")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  // Relacionamentos
+  providerId   Int           @map("provider_id")
+  provider     Provider      @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  appointments Appointment[]
+
+  @@map("services")
+}
+
+model Schedule {
+  id        Int      @id @default(autoincrement())
+  dayOfWeek String   @map("day_of_week") // 'monday', 'tuesday', etc.
+  startTime String   @map("start_time") // 'HH:mm' format
+  endTime   String   @map("end_time") // 'HH:mm' format
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relacionamentos
+  providerId Int      @map("provider_id")
+  provider   Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@map("schedules")
+}
+
+model Appointment {
+  id          Int               @id @default(autoincrement())
+  date        DateTime          @db.Date
+  time        String // 'HH:mm' format
+  status      AppointmentStatus @default(SCHEDULED)
+  clientName  String            @map("client_name")
+  clientEmail String            @map("client_email")
+  clientPhone String?           @map("client_phone")
+  notes       String?
+  createdAt   DateTime          @default(now()) @map("created_at")
+  updatedAt   DateTime          @updatedAt @map("updated_at")
+
+  // Relacionamentos
+  providerId Int      @map("provider_id")
+  provider   Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  serviceId  Int      @map("service_id")
+  service    Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@map("appointments")
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELED
+  NO_SHOW
+}

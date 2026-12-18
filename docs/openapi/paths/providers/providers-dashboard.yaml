@@ -1,0 +1,46 @@
+get:
+  tags:
+    - Providers
+  summary: Obter dashboard do prestador
+  description: Retorna estatísticas do mês atual para o prestador autenticado, incluindo total de agendamentos, taxa de comparecimento e próximos agendamentos.
+  operationId: getProviderDashboard
+  security:
+    - BearerAuth: []
+  responses:
+    '200':
+      description: Dashboard retornado com sucesso
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/provider/DashboardResponse.yaml'
+          example:
+            totalAppointments: 45
+            attendanceRate: 87.5
+            upcomingAppointments:
+              - id: 123
+                date: '2025-11-26T00:00:00.000Z'
+                time: '10:00'
+                clientName: João Silva
+                serviceName: Corte de Cabelo Masculino
+                status: SCHEDULED
+              - id: 124
+                date: '2025-11-26T00:00:00.000Z'
+                time: '11:00'
+                clientName: Maria Santos
+                serviceName: Barba
+                status: SCHEDULED
+              - id: 125
+                date: '2025-11-27T00:00:00.000Z'
+                time: '09:00'
+                clientName: Pedro Costa
+                serviceName: Corte + Barba
+                status: SCHEDULED
+    '401':
+      description: Não autenticado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/ErrorResponse.yaml'
+          example:
+            error: Unauthorized
+            message: Invalid or expired token

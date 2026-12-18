@@ -1,0 +1,61 @@
+post:
+  tags:
+    - Appointments
+  summary: Criar agendamento
+  description: Cria um novo agendamento para um serviço. Valida se o horário está dentro do schedule do prestador e se o serviço está ativo. Este endpoint é público e não requer autenticação.
+  operationId: createAppointment
+  parameters:
+    - name: serviceId
+      in: path
+      description: ID do serviço a ser agendado
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/appointment/CreateAppointment.yaml'
+        example:
+          date: "2025-12-01"
+          time: "10:00"
+          clientName: "João Silva"
+          clientEmail: "joao.silva@example.com"
+          clientPhone: "11987654321"
+          notes: "Primeira consulta"
+  responses:
+    '201':
+      description: Agendamento criado com sucesso
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/appointment/Appointment.yaml'
+    '400':
+      description: Dados inválidos ou horário indisponível
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          examples:
+            invalidData:
+              summary: Dados inválidos
+              value:
+                message: "Invalid date format"
+            outsideSchedule:
+              summary: Horário fora do schedule
+              value:
+                message: "Requested time is outside provider's schedule"
+            inactiveService:
+              summary: Serviço inativo
+              value:
+                message: "Service is not active"
+    '404':
+      description: Serviço não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Service not found

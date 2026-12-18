@@ -1,0 +1,164 @@
+### Variables
+@baseUrl = http://localhost:3333/api
+@providerId = 1
+# Get this token by running the login request in auth.http
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiam9hb0BiYXJiZWFyaWEuY29tIiwiaWF0IjoxNzY0MDc0MDgxLCJleHAiOjE3NjQwNzQ5ODF9.-5EKqf4pk0Hp82y-L4KuGcsJIOYn-hafL0CC_lmjDVM
+
+### Create a new provider (Success)
+POST {{baseUrl}}/providers
+Content-Type: application/json
+
+{
+  "name": "João Silva",
+  "businessName": "Barbearia do João",
+  "email": "joao@barbearia.com",
+  "phone": "(11) 98765-4321",
+  "address": "Rua das Flores, 123, São Paulo - SP",
+  "password": "senha@123"
+}
+
+### Create a new provider without address (Fail - 400)
+POST {{baseUrl}}/providers
+Content-Type: application/json
+
+{
+  "name": "Maria Santos",
+  "businessName": "Salão da Maria",
+  "email": "maria@salao.com",
+  "phone": "(21) 99876-5432"
+}
+
+### Create a new provider with duplicate email (Fail - 409)
+POST {{baseUrl}}/providers
+Content-Type: application/json
+
+{
+  "name": "Pedro Oliveira",
+  "businessName": "Barbearia do Pedro",
+  "email": "joao@barbearia.com",
+  "phone": "(31) 98888-7777",
+  "address": "Rua Principal, 456, Belo Horizonte - MG"
+}
+
+### Create a new provider with invalid email (Fail - 400)
+POST {{baseUrl}}/providers
+Content-Type: application/json
+
+{
+  "name": "Carlos Costa",
+  "businessName": "Barbearia do Carlos",
+  "email": "invalid-email",
+  "phone": "(41) 97777-6666",
+  "address": "Rua Central, 789, Curitiba - PR"
+}
+
+### Create a new provider with short phone (Fail - 400)
+POST {{baseUrl}}/providers
+Content-Type: application/json
+
+{
+  "name": "Ana Lima",
+  "businessName": "Salão da Ana",
+  "email": "ana@salao.com",
+  "phone": "123",
+  "address": "Av. Paulista, 1000, São Paulo - SP"
+}
+
+### Get all providers (Success)
+GET {{baseUrl}}/providers
+
+### Get all providers with pagination (Success)
+GET {{baseUrl}}/providers?page=1&limit=10
+
+### Get all providers with invalid pagination (Fail - 400)
+GET {{baseUrl}}/providers?page=0&limit=200
+
+### Get provider by ID (Success)
+GET {{baseUrl}}/providers/{{providerId}}
+
+### Get provider by invalid ID (Fail - 400)
+GET {{baseUrl}}/providers/abc
+
+### Get provider by non-existent ID (Fail - 404)
+GET {{baseUrl}}/providers/9999
+
+### Update provider (Success)
+PUT {{baseUrl}}/providers/{{providerId}}
+Content-Type: application/json
+
+{
+  "name": "João Silva Santos",
+  "phone": "(11) 98765-0000",
+  "address": "Rua Nova, 456, São Paulo - SP"
+}
+
+### Update provider business name (Success - slug will be regenerated)
+PUT {{baseUrl}}/providers/{{providerId}}
+Content-Type: application/json
+
+{
+  "businessName": "Super Barbearia do João"
+}
+
+### Update provider with duplicate email (Fail - 409)
+PUT {{baseUrl}}/providers/{{providerId}}
+Content-Type: application/json
+
+{
+  "email": "maria@salao.com"
+}
+
+### Update provider with invalid email (Fail - 400)
+PUT {{baseUrl}}/providers/{{providerId}}
+Content-Type: application/json
+
+{
+  "email": "invalid-email-format"
+}
+
+### Update non-existent provider (Fail - 404)
+PUT {{baseUrl}}/providers/9999
+Content-Type: application/json
+
+{
+  "name": "Test"
+}
+
+### Delete provider (Success)
+DELETE {{baseUrl}}/providers/{{providerId}}
+
+### Delete non-existent provider (Fail - 404)
+DELETE {{baseUrl}}/providers/9999
+
+### Delete provider with invalid ID (Fail - 400)
+DELETE {{baseUrl}}/providers/abc
+
+###############################################
+### DASHBOARD AND REPORTS
+###############################################
+
+### Get provider revenue for current month (Success - Protected)
+GET {{baseUrl}}/providers/revenue?month=2025-11
+Authorization: Bearer {{accessToken}}
+
+### Get provider revenue for specific month (Success - Protected)
+GET {{baseUrl}}/providers/revenue?month=2025-10
+Authorization: Bearer {{accessToken}}
+
+### Get provider revenue with invalid format (Fail - 400)
+GET {{baseUrl}}/providers/revenue?month=2025-13
+Authorization: Bearer {{accessToken}}
+
+### Get provider revenue without month (Fail - 400)
+GET {{baseUrl}}/providers/revenue
+Authorization: Bearer {{accessToken}}
+
+### Get provider revenue without authentication (Fail - 401)
+GET {{baseUrl}}/providers/revenue?month=2025-11
+
+### Get provider dashboard (Success - Protected)
+GET {{baseUrl}}/providers/dashboard
+Authorization: Bearer {{accessToken}}
+
+### Get provider dashboard without authentication (Fail - 401)
+GET {{baseUrl}}/providers/dashboard

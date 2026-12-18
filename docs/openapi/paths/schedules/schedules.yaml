@@ -1,0 +1,106 @@
+get:
+  tags:
+    - Schedules
+  summary: Listar horários
+  description: Lista todos os horários cadastrados com paginação. Pode ser filtrado por providerId e dayOfWeek
+  operationId: listSchedules
+  parameters:
+    - name: page
+      in: query
+      description: Número da página
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    - name: limit
+      in: query
+      description: Quantidade de itens por página
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    - name: providerId
+      in: query
+      description: ID do prestador para filtrar os horários
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+    - name: dayOfWeek
+      in: query
+      description: Dia da semana para filtrar os horários
+      required: false
+      schema:
+        type: string
+        enum:
+          - monday
+          - tuesday
+          - wednesday
+          - thursday
+          - friday
+          - saturday
+          - sunday
+  responses:
+    '200':
+      description: Lista de horários retornada com sucesso
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/schedule/ScheduleList.yaml'
+    '400':
+      description: Parâmetros inválidos
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+    '404':
+      description: Prestador não encontrado (quando providerId é especificado)
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+
+post:
+  tags:
+    - Schedules
+  summary: Criar horário
+  description: Cria um novo horário para um prestador. Valida sobreposições de horários.
+  operationId: createSchedule
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/schedule/CreateSchedule.yaml'
+  responses:
+    '201':
+      description: Horário criado com sucesso
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/schedule/Schedule.yaml'
+    '400':
+      description: Dados inválidos
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+    '404':
+      description: Prestador não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Provider not found
+    '409':
+      description: Horário sobrepõe um horário existente
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Schedule overlaps with an existing schedule for monday

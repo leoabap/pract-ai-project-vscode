@@ -1,0 +1,48 @@
+type: object
+required:
+  - id
+  - dayOfWeek
+  - startTime
+  - endTime
+  - providerId
+  - createdAt
+  - updatedAt
+properties:
+  id:
+    type: integer
+    description: ID do horário
+    example: 1
+  dayOfWeek:
+    type: string
+    enum:
+      - monday
+      - tuesday
+      - wednesday
+      - thursday
+      - friday
+      - saturday
+      - sunday
+    description: Dia da semana
+    example: monday
+  startTime:
+    type: string
+    description: Horário de início no formato HH:mm
+    example: "08:00"
+  endTime:
+    type: string
+    description: Horário de término no formato HH:mm
+    example: "18:00"
+  providerId:
+    type: integer
+    description: ID do prestador
+    example: 1
+  createdAt:
+    type: string
+    format: date-time
+    description: Data de criação
+    example: "2024-11-24T10:00:00Z"
+  updatedAt:
+    type: string
+    format: date-time
+    description: Data da última atualização
+    example: "2024-11-24T10:00:00Z"

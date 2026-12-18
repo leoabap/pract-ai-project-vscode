@@ -1,0 +1,231 @@
+### Variables
+@baseUrl = http://localhost:3333/api
+@providerId = 1
+@scheduleId = 4
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiam9hb0BiYXJiZWFyaWEuY29tIiwiaWF0IjoxNzY0MDY2MzAyLCJleHAiOjE3NjQwNjcyMDJ9.kP5qGtBn0oX0Si719WhdLttRZTvT1qr_qTEXdugjuag
+@accessToken2 = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsImVtYWlsIjoiam9hbzFAYmFyYmVhcmlhLmNvbSIsImlhdCI6MTc2NDAzNDc1MywiZXhwIjoxNzY0MDM1NjUzfQ.0XVEZR2I5SThv4vKDdj6-LLqHDj3QQQPwj25VdRVi_E
+
+### Create a new schedule - Monday morning
+POST {{baseUrl}}/schedules
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "dayOfWeek": "tuesday",
+  "startTime": "08:00",
+  "endTime": "22:00"
+}
+
+### Create a new schedule - Monday afternoon
+POST {{baseUrl}}/schedules
+Content-Type: application/json
+
+{
+  "dayOfWeek": "monday",
+  "startTime": "14:00",
+  "endTime": "18:00",
+  "providerId": {{providerId}}
+}
+
+### Create a new schedule - Tuesday full day
+POST {{baseUrl}}/schedules
+Content-Type: application/json
+
+{
+  "dayOfWeek": "tuesday",
+  "startTime": "08:00",
+  "endTime": "18:00",
+  "providerId": {{providerId}}
+}
+
+### Create overlapping schedule (should fail - 409 Conflict)
+POST {{baseUrl}}/schedules
+Content-Type: application/json
+
+{
+  "dayOfWeek": "monday",
+  "startTime": "11:00",
+  "endTime": "15:00",
+  "providerId": {{providerId}}
+}
+
+### Create schedule with invalid time format (should fail - 400)
+POST {{baseUrl}}/schedules
+Content-Type: application/json
+
+{
+  "dayOfWeek": "wednesday",
+  "startTime": "8:00",
+  "endTime": "18:00",
+  "providerId": {{providerId}}
+}
+
+### Create schedule with start time after end time (should fail - 400)
+POST {{baseUrl}}/schedules
+Content-Type: application/json
+
+{
+  "dayOfWeek": "wednesday",
+  "startTime": "18:00",
+  "endTime": "08:00",
+  "providerId": {{providerId}}
+}
+
+### Create schedule with invalid day (should fail - 400)
+POST {{baseUrl}}/schedules
+Content-Type: application/json
+
+{
+  "dayOfWeek": "someday",
+  "startTime": "08:00",
+  "endTime": "12:00",
+  "providerId": {{providerId}}
+}
+
+### Create schedule with non-existent provider (should fail - 404)
+POST {{baseUrl}}/schedules
+Content-Type: application/json
+
+{
+  "dayOfWeek": "friday",
+  "startTime": "08:00",
+  "endTime": "12:00",
+  "providerId": 9999
+}
+
+### Get all schedules (paginated)
+GET {{baseUrl}}/schedules?page=1&limit=10
+
+### Get all schedules with provider filter
+GET {{baseUrl}}/schedules?page=1&limit=10&providerId={{providerId}}
+
+### Get all schedules with day filter
+GET {{baseUrl}}/schedules?page=1&limit=10&providerId={{providerId}}&dayOfWeek=monday
+
+### Get schedule by ID
+GET {{baseUrl}}/schedules/{{scheduleId}}
+
+### Get non-existent schedule (should fail - 404)
+GET {{baseUrl}}/schedules/9999
+
+### Get all schedules for a specific provider
+GET {{baseUrl}}/providers/{{providerId}}/schedules
+
+### Get schedules for a specific provider and day
+GET {{baseUrl}}/providers/{{providerId}}/schedules?dayOfWeek=monday
+
+### Get schedules for non-existent provider (should fail - 404)
+GET {{baseUrl}}/providers/9999/schedules
+
+### Update schedule - change time
+PUT {{baseUrl}}/schedules/{{scheduleId}}
+Content-Type: application/json
+Authorization: Bearer {{accessToken2}}
+
+{
+  "startTime": "09:00",
+  "endTime": "13:00"
+}
+
+### Update schedule - change day
+PUT {{baseUrl}}/schedules/{{scheduleId}}
+Content-Type: application/json
+
+{
+  "dayOfWeek": "wednesday"
+}
+
+### Update schedule - full update
+PUT {{baseUrl}}/schedules/{{scheduleId}}
+Content-Type: application/json
+
+{
+  "dayOfWeek": "thursday",
+  "startTime": "10:00",
+  "endTime": "16:00"
+}
+
+### Update schedule causing overlap (should fail - 409)
+PUT {{baseUrl}}/schedules/{{scheduleId}}
+Content-Type: application/json
+
+{
+  "startTime": "07:00",
+  "endTime": "15:00"
+}
+
+### Update schedule with invalid time (should fail - 400)
+PUT {{baseUrl}}/schedules/{{scheduleId}}
+Content-Type: application/json
+
+{
+  "startTime": "25:00"
+}
+
+### Update schedule with start after end (should fail - 400)
+PUT {{baseUrl}}/schedules/{{scheduleId}}
+Content-Type: application/json
+
+{
+  "startTime": "18:00",
+  "endTime": "09:00"
+}
+
+### Update non-existent schedule (should fail - 404)
+PUT {{baseUrl}}/schedules/9999
+Content-Type: application/json
+
+{
+  "startTime": "09:00"
+}
+
+### Delete schedule
+DELETE {{baseUrl}}/schedules/{{scheduleId}}
+Authorization: Bearer {{accessToken}}
+
+### Delete non-existent schedule (should fail - 404)
+DELETE {{baseUrl}}/schedules/9999
+
+### Create multiple schedules for different days
+POST {{baseUrl}}/schedules
+Content-Type: application/json
+
+{
+  "dayOfWeek": "wednesday",
+  "startTime": "08:00",
+  "endTime": "12:00",
+  "providerId": {{providerId}}
+}
+
+###
+POST {{baseUrl}}/schedules
+Content-Type: application/json
+
+{
+  "dayOfWeek": "thursday",
+  "startTime": "14:00",
+  "endTime": "18:00",
+  "providerId": {{providerId}}
+}
+
+###
+POST {{baseUrl}}/schedules
+Content-Type: application/json
+
+{
+  "dayOfWeek": "friday",
+  "startTime": "08:00",
+  "endTime": "17:00",
+  "providerId": {{providerId}}
+}
+
+###
+POST {{baseUrl}}/schedules
+Content-Type: application/json
+
+{
+  "dayOfWeek": "saturday",
+  "startTime": "09:00",
+  "endTime": "13:00",
+  "providerId": {{providerId}}
+}

@@ -1,0 +1,24 @@
+type: object
+properties:
+  dayOfWeek:
+    type: string
+    enum:
+      - monday
+      - tuesday
+      - wednesday
+      - thursday
+      - friday
+      - saturday
+      - sunday
+    description: Dia da semana
+    example: tuesday
+  startTime:
+    type: string
+    pattern: '^([0-1][0-9]|2[0-3]):[0-5][0-9]$'
+    description: Horário de início no formato HH:mm
+    example: "09:00"
+  endTime:
+    type: string
+    pattern: '^([0-1][0-9]|2[0-3]):[0-5][0-9]$'
+    description: Horário de término no formato HH:mm
+    example: "17:00"

@@ -1,0 +1,13 @@
+type: object
+required:
+  - status
+properties:
+  status:
+    type: string
+    enum:
+      - SCHEDULED
+      - COMPLETED
+      - CANCELED
+      - NO_SHOW
+    description: Novo status do agendamento
+    example: COMPLETED

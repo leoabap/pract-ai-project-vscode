@@ -1,0 +1,60 @@
+get:
+  tags:
+    - Providers
+  summary: Obter estatísticas de faturamento
+  description: Retorna o faturamento do prestador autenticado para um mês específico, agrupado por dia, semana e mês. Considera apenas agendamentos com status SCHEDULED ou COMPLETED.
+  operationId: getProviderRevenue
+  security:
+    - BearerAuth: []
+  parameters:
+    - name: month
+      in: query
+      description: Mês para consulta no formato YYYY-MM
+      required: true
+      schema:
+        type: string
+        pattern: '^\d{4}-\d{2}$'
+        example: '2025-11'
+  responses:
+    '200':
+      description: Estatísticas de faturamento retornadas com sucesso
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/provider/RevenueResponse.yaml'
+          example:
+            total: 1750.00
+            byDay:
+              - date: '2025-11-01'
+                revenue: 250.00
+              - date: '2025-11-02'
+                revenue: 350.00
+              - date: '2025-11-05'
+                revenue: 450.00
+              - date: '2025-11-08'
+                revenue: 700.00
+            byWeek:
+              - week: 44
+                revenue: 600.00
+              - week: 45
+                revenue: 1150.00
+            byMonth:
+              month: '2025-11'
+              revenue: 1750.00
+    '400':
+      description: Formato de mês inválido
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Invalid month format. Use YYYY-MM
+    '401':
+      description: Não autenticado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/ErrorResponse.yaml'
+          example:
+            error: Unauthorized
+            message: Invalid or expired token

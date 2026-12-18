@@ -1,0 +1,80 @@
+@baseUrl = http://localhost:3333/api
+@providerId = 1
+@serviceId = 1
+@appointmentId = 1
+
+### Create Appointment
+# Este endpoint envia automaticamente:
+# - E-mail de confirmação para o cliente (clientEmail)
+# - E-mail de notificação para o prestador
+# Certifique-se de que as variáveis SMTP estão configuradas no .env
+POST {{baseUrl}}/services/{{serviceId}}/appointments
+Content-Type: application/json
+
+{
+  "date": "2025-12-02",
+  "time": "10:00",
+  "clientName": "João Silva",
+  "clientEmail": "joao.silva@example.com",
+  "clientPhone": "11987654321",
+  "notes": "Primeira consulta"
+}
+
+### Get Appointment by ID
+GET {{baseUrl}}/appointments/{{appointmentId}}
+
+### List Appointments by Provider
+GET {{baseUrl}}/providers/{{providerId}}/appointments?page=1&limit=10
+
+### List Appointments by Provider with Date Filter
+GET {{baseUrl}}/providers/{{providerId}}/appointments?page=1&limit=10&date=2025-12-01
+
+### List Appointments by Provider with Status Filter
+GET {{baseUrl}}/providers/{{providerId}}/appointments?page=1&limit=10&status=SCHEDULED
+
+### Update Appointment Status to COMPLETED
+PATCH {{baseUrl}}/appointments/{{appointmentId}}/status
+Content-Type: application/json
+
+{
+  "status": "COMPLETED"
+}
+
+### Update Appointment Status to CANCELED
+PATCH {{baseUrl}}/appointments/{{appointmentId}}/status
+Content-Type: application/json
+
+{
+  "status": "CANCELED"
+}
+
+### Update Appointment Status to NO_SHOW
+PATCH {{baseUrl}}/appointments/{{appointmentId}}/status
+Content-Type: application/json
+
+{
+  "status": "NO_SHOW"
+}
+
+### Create Appointment - Invalid Time (outside schedule)
+POST {{baseUrl}}/services/{{serviceId}}/appointments
+Content-Type: application/json
+
+{
+  "date": "2025-12-01",
+  "time": "23:00",
+  "clientName": "Maria Santos",
+  "clientEmail": "maria.santos@example.com",
+  "clientPhone": "11987654322"
+}
+
+### Create Appointment - Inactive Service (should fail if service is inactive)
+POST {{baseUrl}}/services/99/appointments
+Content-Type: application/json
+
+{
+  "date": "2025-12-01",
+  "time": "10:00",
+  "clientName": "Pedro Oliveira",
+  "clientEmail": "pedro.oliveira@example.com"
+}

@@ -1,0 +1,121 @@
+get:
+  tags:
+    - Providers
+  summary: Obter prestador de serviço por ID
+  description: Retorna os detalhes de um prestador de serviço específico
+  operationId: getProviderById
+  parameters:
+    - name: id
+      in: path
+      description: ID do prestador de serviço
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+  responses:
+    '200':
+      description: Prestador encontrado com sucesso
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/provider/Provider.yaml'
+    '400':
+      description: ID inválido
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Invalid provider ID
+    '404':
+      description: Prestador não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Provider not found
+
+put:
+  tags:
+    - Providers
+  summary: Atualizar prestador de serviço
+  description: Atualiza os dados de um prestador de serviço existente
+  operationId: updateProvider
+  parameters:
+    - name: id
+      in: path
+      description: ID do prestador de serviço
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/provider/UpdateProvider.yaml'
+  responses:
+    '200':
+      description: Prestador atualizado com sucesso
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/provider/Provider.yaml'
+    '400':
+      description: Dados inválidos
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+    '404':
+      description: Prestador não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Provider not found
+    '409':
+      description: E-mail ou slug já cadastrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Email is already in use
+
+delete:
+  tags:
+    - Providers
+  summary: Deletar prestador de serviço
+  description: Remove um prestador de serviço do sistema
+  operationId: deleteProvider
+  parameters:
+    - name: id
+      in: path
+      description: ID do prestador de serviço
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+  responses:
+    '204':
+      description: Prestador deletado com sucesso
+    '400':
+      description: ID inválido
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Invalid provider ID
+    '404':
+      description: Prestador não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Provider not found

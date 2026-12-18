@@ -1,0 +1,118 @@
+### Variables
+@baseUrl = http://localhost:3333/api
+@providerId = 1
+@serviceId = 1
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiam9hb0BiYXJiZWFyaWEuY29tIiwiaWF0IjoxNzY0MDY2MzAyLCJleHAiOjE3NjQwNjcyMDJ9.kP5qGtBn0oX0Si719WhdLttRZTvT1qr_qTEXdugjuag
+@accessToken2 = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsImVtYWlsIjoiam9hbzFAYmFyYmVhcmlhLmNvbSIsImlhdCI6MTc2NDAzNDc1MywiZXhwIjoxNzY0MDM1NjUzfQ.0XVEZR2I5SThv4vKDdj6-LLqHDj3QQQPwj25VdRVi_E
+
+### Create a new service
+POST {{baseUrl}}/services
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "name": "Corte de Cabelo Masculino",
+  "description": "Corte de cabelo masculino tradicional",
+  "durationMinutes": 30,
+  "price": 35.00,
+  "isActive": true
+}
+
+### Create another service
+POST {{baseUrl}}/services
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "name": "Barba",
+  "description": "Aparar e modelar barba",
+  "durationMinutes": 15,
+  "price": 20.00,
+  "isActive": true
+}
+
+### Create a service without description
+POST {{baseUrl}}/services
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "name": "Corte Infantil",
+  "durationMinutes": 20,
+  "price": 25.00,
+  "isActive": true
+}
+
+### Get a service by ID
+GET {{baseUrl}}/services/{{serviceId}}
+
+### Get a non-existent service (should fail)
+GET {{baseUrl}}/services/99999
+
+### List all services (default pagination)
+GET {{baseUrl}}/services
+
+### List all services (page 1, limit 10)
+GET {{baseUrl}}/services?page=1&limit=10
+
+### List all services filtered by provider
+GET {{baseUrl}}/services?providerId={{providerId}}
+
+### List all services for a specific provider (nested route)
+GET {{baseUrl}}/providers/{{providerId}}/services
+
+### List services for non-existent provider (should fail)
+GET {{baseUrl}}/providers/99999/services
+
+### Update a service
+PUT {{baseUrl}}/services/{{serviceId}}
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "name": "Corte de Cabelo Masculino Premium",
+  "description": "Corte de cabelo masculino com produtos premium",
+  "durationMinutes": 45,
+  "price": 50.00,
+  "isActive": true
+}
+
+### Update only price
+PUT {{baseUrl}}/services/{{serviceId}}
+Content-Type: application/json
+
+{
+  "price": 40.00
+}
+
+### Update only active status (deactivate)
+PUT {{baseUrl}}/services/{{serviceId}}
+Content-Type: application/json
+
+{
+  "isActive": false
+}
+
+### Update only active status (activate)
+PUT {{baseUrl}}/services/{{serviceId}}
+Content-Type: application/json
+
+{
+  "isActive": true
+}
+
+### Update non-existent service (should fail)
+PUT {{baseUrl}}/services/99999
+Content-Type: application/json
+
+{
+  "name": "Updated Service"
+}
+
+### Delete a service
+DELETE {{baseUrl}}/services/{{serviceId}}
+Authorization: Bearer {{accessToken}}
+
+### Delete non-existent service (should fail)
+DELETE {{baseUrl}}/services/99999
+Authorization: Bearer {{accessToken}}

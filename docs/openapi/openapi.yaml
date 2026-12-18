@@ -1,0 +1,120 @@
+openapi: 3.0.3
+info:
+  title: TWAgenda API
+  version: 1.0.0
+  contact:
+    name: TreinaWeb
+    url: https://www.treinaweb.com.br
+
+servers:
+  - url: http://localhost:3333
+    description: Servidor de desenvolvimento
+
+tags:
+  - name: Ping
+    description: Endpoint para verificar se a API está ativa
+  - name: Providers
+    description: Endpoints para gerenciamento de prestadores de serviço
+  - name: Services
+    description: Endpoints para gerenciamento de serviços
+  - name: Schedules
+    description: Endpoints para gerenciamento de horários de atendimento
+  - name: Appointments
+    description: Endpoints para gerenciamento de agendamentos
+
+security:
+  - BearerAuth: []
+
+paths:
+  /api/ping:
+    $ref: './paths/ping/ping.yaml'
+  /api/providers:
+    $ref: './paths/providers/providers.yaml'
+  /api/providers/revenue:
+    $ref: './paths/providers/providers-revenue.yaml'
+  /api/providers/dashboard:
+    $ref: './paths/providers/providers-dashboard.yaml'
+  /api/providers/{id}:
+    $ref: './paths/providers/providers-id.yaml'
+  /api/providers/{providerId}/services:
+    $ref: './paths/providers/providers-id-services.yaml'
+  /api/providers/{providerId}/schedules:
+    $ref: './paths/schedules/providers-id-schedules.yaml'
+  /api/providers/{providerId}/appointments:
+    $ref: './paths/appointments/providers-id-appointments.yaml'
+  /api/services:
+    $ref: './paths/services/services.yaml'
+  /api/services/{id}:
+    $ref: './paths/services/services-id.yaml'
+  /api/services/{serviceId}/appointments:
+    $ref: './paths/appointments/services-id-appointments.yaml'
+  /api/schedules:
+    $ref: './paths/schedules/schedules.yaml'
+  /api/schedules/{id}:
+    $ref: './paths/schedules/schedules-id.yaml'
+  /api/appointments/{id}:
+    $ref: './paths/appointments/appointments-id.yaml'
+  /api/appointments/{id}/status:
+    $ref: './paths/appointments/appointments-id-status.yaml'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        Token JWT obtido através do endpoint de login.
+        
+        Formato: `Bearer {accessToken}`
+
+  schemas:
+    # Common Schemas
+    MessageResponse:
+      $ref: './components/schemas/common/MessageResponse.yaml'
+    ErrorResponse:
+      $ref: './components/schemas/common/ErrorResponse.yaml'
+    
+    # Provider Schemas
+    Provider:
+      $ref: './components/schemas/provider/Provider.yaml'
+    CreateProvider:
+      $ref: './components/schemas/provider/CreateProvider.yaml'
+    UpdateProvider:
+      $ref: './components/schemas/provider/UpdateProvider.yaml'
+    ProviderList:
+      $ref: './components/schemas/provider/ProviderList.yaml'
+    RevenueResponse:
+      $ref: './components/schemas/provider/RevenueResponse.yaml'
+    DashboardResponse:
+      $ref: './components/schemas/provider/DashboardResponse.yaml'
+    
+    # Service Schemas
+    Service:
+      $ref: './components/schemas/service/Service.yaml'
+    CreateService:
+      $ref: './components/schemas/service/CreateService.yaml'
+    UpdateService:
+      $ref: './components/schemas/service/UpdateService.yaml'
+    ServiceList:
+      $ref: './components/schemas/service/ServiceList.yaml'
+    
+    # Schedule Schemas
+    Schedule:
+      $ref: './components/schemas/schedule/Schedule.yaml'
+    CreateSchedule:
+      $ref: './components/schemas/schedule/CreateSchedule.yaml'
+    UpdateSchedule:
+      $ref: './components/schemas/schedule/UpdateSchedule.yaml'
+    ScheduleList:
+      $ref: './components/schemas/schedule/ScheduleList.yaml'
+    
+    # Appointment Schemas
+    Appointment:
+      $ref: './components/schemas/appointment/Appointment.yaml'
+    CreateAppointment:
+      $ref: './components/schemas/appointment/CreateAppointment.yaml'
+    UpdateAppointmentStatus:
+      $ref: './components/schemas/appointment/UpdateAppointmentStatus.yaml'
+    AppointmentList:
+      $ref: './components/schemas/appointment/AppointmentList.yaml'

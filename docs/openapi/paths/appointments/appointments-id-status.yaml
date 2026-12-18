@@ -1,0 +1,56 @@
+patch:
+  tags:
+    - Appointments
+  summary: Atualizar status do agendamento
+  description: Atualiza o status de um agendamento existente. Os status possíveis são SCHEDULED, COMPLETED, CANCELED e NO_SHOW
+  operationId: updateAppointmentStatus
+  parameters:
+    - name: id
+      in: path
+      description: ID do agendamento
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/appointment/UpdateAppointmentStatus.yaml'
+        examples:
+          completed:
+            summary: Marcar como concluído
+            value:
+              status: COMPLETED
+          canceled:
+            summary: Marcar como cancelado
+            value:
+              status: CANCELED
+          noShow:
+            summary: Marcar como não compareceu
+            value:
+              status: NO_SHOW
+  responses:
+    '200':
+      description: Status atualizado com sucesso
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/appointment/Appointment.yaml'
+    '400':
+      description: Status inválido
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Invalid status
+    '404':
+      description: Agendamento não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Appointment not found

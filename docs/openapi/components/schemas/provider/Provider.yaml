@@ -1,0 +1,53 @@
+type: object
+required:
+  - id
+  - name
+  - businessName
+  - slug
+  - email
+  - phone
+  - address
+  - createdAt
+  - updatedAt
+properties:
+  id:
+    type: integer
+    format: int32
+    description: ID único do prestador
+    example: 1
+  name:
+    type: string
+    description: Nome do prestador de serviço
+    example: João Silva
+  businessName:
+    type: string
+    description: Nome do negócio/estabelecimento
+    example: Barbearia do João
+  slug:
+    type: string
+    description: Slug único gerado a partir do nome do negócio
+    example: barbearia-do-joao
+  email:
+    type: string
+    format: email
+    description: E-mail do prestador de serviço
+    example: joao@barbearia.com
+  phone:
+    type: string
+    description: Telefone do prestador de serviço
+    example: (11) 98765-4321
+  address:
+    type: string
+    nullable: true
+    description: Endereço completo do estabelecimento
+    example: Rua das Flores, 123, São Paulo - SP
+  createdAt:
+    type: string
+    format: date-time
+    description: Data e hora de criação do registro
+    example: 2024-11-24T10:30:00.000Z
+  updatedAt:
+    type: string
+    format: date-time
+    description: Data e hora da última atualização do registro
+    example: 2024-11-24T10:30:00.000Z

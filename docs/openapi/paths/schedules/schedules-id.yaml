@@ -1,0 +1,117 @@
+get:
+  tags:
+    - Schedules
+  summary: Obter horário por ID
+  description: Retorna os detalhes de um horário específico
+  operationId: getScheduleById
+  parameters:
+    - name: id
+      in: path
+      description: ID do horário
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+  responses:
+    '200':
+      description: Horário encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/schedule/Schedule.yaml'
+    '400':
+      description: ID inválido
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+    '404':
+      description: Horário não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Schedule not found
+
+put:
+  tags:
+    - Schedules
+  summary: Atualizar horário
+  description: Atualiza os dados de um horário existente. Valida sobreposições de horários.
+  operationId: updateSchedule
+  parameters:
+    - name: id
+      in: path
+      description: ID do horário
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/schedule/UpdateSchedule.yaml'
+  responses:
+    '200':
+      description: Horário atualizado com sucesso
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/schedule/Schedule.yaml'
+    '400':
+      description: Dados inválidos
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+    '404':
+      description: Horário não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Schedule not found
+    '409':
+      description: Horário sobrepõe um horário existente
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Schedule overlaps with an existing schedule for monday
+
+delete:
+  tags:
+    - Schedules
+  summary: Deletar horário
+  description: Remove um horário do sistema
+  operationId: deleteSchedule
+  parameters:
+    - name: id
+      in: path
+      description: ID do horário
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+  responses:
+    '204':
+      description: Horário deletado com sucesso
+    '400':
+      description: ID inválido
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+    '404':
+      description: Horário não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Schedule not found

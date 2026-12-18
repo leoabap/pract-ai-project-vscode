@@ -1,0 +1,84 @@
+get:
+  tags:
+    - Services
+  summary: Listar serviços
+  description: Lista todos os serviços cadastrados com paginação. Pode ser filtrado por providerId
+  operationId: listServices
+  parameters:
+    - name: page
+      in: query
+      description: Número da página
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    - name: limit
+      in: query
+      description: Quantidade de itens por página
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    - name: providerId
+      in: query
+      description: ID do prestador para filtrar os serviços
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+  responses:
+    '200':
+      description: Lista de serviços retornada com sucesso
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/service/ServiceList.yaml'
+    '400':
+      description: Parâmetros inválidos
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+    '404':
+      description: Prestador não encontrado (quando providerId é especificado)
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+
+post:
+  tags:
+    - Services
+  summary: Criar serviço
+  description: Cria um novo serviço para um prestador
+  operationId: createService
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/service/CreateService.yaml'
+  responses:
+    '201':
+      description: Serviço criado com sucesso
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/service/Service.yaml'
+    '400':
+      description: Dados inválidos
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+    '404':
+      description: Prestador não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Provider not found

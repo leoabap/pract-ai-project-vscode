@@ -1,0 +1,33 @@
+type: object
+required:
+  - data
+  - pagination
+properties:
+  data:
+    type: array
+    items:
+      $ref: './Appointment.yaml'
+  pagination:
+    type: object
+    required:
+      - page
+      - limit
+      - total
+      - totalPages
+    properties:
+      page:
+        type: integer
+        minimum: 1
+        example: 1
+      limit:
+        type: integer
+        minimum: 1
+        example: 20
+      total:
+        type: integer
+        minimum: 0
+        example: 1
+      totalPages:
+        type: integer
+        minimum: 0
+        example: 1

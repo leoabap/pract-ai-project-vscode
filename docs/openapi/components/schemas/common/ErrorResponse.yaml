@@ -1,0 +1,14 @@
+type: object
+description: Resposta de erro padrão da API
+properties:
+  error:
+    type: string
+    description: Tipo do erro
+    example: Unauthorized
+  message:
+    type: string
+    description: Mensagem descritiva do erro
+    example: Invalid or expired token
+required:
+  - error
+  - message

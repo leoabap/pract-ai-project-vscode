@@ -1,0 +1,24 @@
+### Authentication Endpoints
+
+@host = http://localhost:3333
+@contentType = application/json
+
+### Login
+
+@name = login
+
+POST {{host}}/api/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "joao@barbearia.com",
+  "password": "senha@123"
+}
+
+### Refresh Token
+POST {{host}}/api/auth/refresh
+Content-Type: {{contentType}}
+
+{
+  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiam9hb0BiYXJiZWFyaWEuY29tIiwiaWF0IjoxNzY0MDM0NTc4LCJleHAiOjE3NjQ2MzkzNzh9.aI-laTvd5xV999PEoU3A-NYwFLbDZdRhWdPRa5zc5dE"
+}

@@ -1,0 +1,32 @@
+type: object
+properties:
+  name:
+    type: string
+    minLength: 1
+    maxLength: 255
+    description: Nome do serviço
+    example: Corte de Cabelo Premium
+  description:
+    type: string
+    maxLength: 1000
+    nullable: true
+    description: Descrição detalhada do serviço
+    example: Corte de cabelo masculino premium com produtos importados
+  durationMinutes:
+    type: integer
+    format: int32
+    minimum: 1
+    maximum: 1440
+    description: Duração do serviço em minutos (máximo 24 horas)
+    example: 45
+  price:
+    type: number
+    format: decimal
+    minimum: 0.01
+    multipleOf: 0.01
+    description: Preço do serviço (mínimo 0.01)
+    example: 50.00
+  isActive:
+    type: boolean
+    description: Indica se o serviço está ativo
+    example: true

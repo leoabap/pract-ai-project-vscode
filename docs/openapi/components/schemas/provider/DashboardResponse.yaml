@@ -1,0 +1,64 @@
+type: object
+description: Resposta contendo estatísticas do dashboard do prestador
+properties:
+  totalAppointments:
+    type: integer
+    description: Total de agendamentos no mês atual
+    minimum: 0
+    example: 45
+  attendanceRate:
+    type: number
+    format: float
+    description: Taxa de comparecimento em porcentagem (0-100). Calculada como (concluídos / (concluídos + não comparecimentos)) * 100
+    minimum: 0
+    maximum: 100
+    example: 87.5
+  upcomingAppointments:
+    type: array
+    description: Lista dos próximos agendamentos (máximo 10)
+    maxItems: 10
+    items:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID do agendamento
+          example: 123
+        date:
+          type: string
+          format: date-time
+          description: Data do agendamento
+          example: '2025-11-26T00:00:00.000Z'
+        time:
+          type: string
+          pattern: '^\d{2}:\d{2}$'
+          description: Horário do agendamento no formato HH:mm
+          example: '10:00'
+        clientName:
+          type: string
+          description: Nome do cliente
+          example: João Silva
+        serviceName:
+          type: string
+          description: Nome do serviço agendado
+          example: Corte de Cabelo Masculino
+        status:
+          type: string
+          enum:
+            - SCHEDULED
+            - COMPLETED
+            - CANCELED
+            - NO_SHOW
+          description: Status do agendamento
+          example: SCHEDULED
+      required:
+        - id
+        - date
+        - time
+        - clientName
+        - serviceName
+        - status
+required:
+  - totalAppointments
+  - attendanceRate
+  - upcomingAppointments

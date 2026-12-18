@@ -1,0 +1,29 @@
+get:
+  tags:
+    - Appointments
+  summary: Buscar agendamento
+  description: Busca um agendamento específico pelo ID
+  operationId: getAppointmentById
+  parameters:
+    - name: id
+      in: path
+      description: ID do agendamento
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+  responses:
+    '200':
+      description: Agendamento encontrado com sucesso
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/appointment/Appointment.yaml'
+    '404':
+      description: Agendamento não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/common/MessageResponse.yaml'
+          example:
+            message: Appointment not found
